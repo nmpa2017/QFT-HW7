@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[     48671,       1375]
-NotebookOptionsPosition[     42968,       1278]
-NotebookOutlinePosition[     43429,       1295]
-CellTagsIndexPosition[     43386,       1292]
+NotebookDataLength[     93665,       2566]
+NotebookOptionsPosition[     86609,       2450]
+NotebookOutlinePosition[     87070,       2467]
+CellTagsIndexPosition[     87027,       2464]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -1273,7 +1273,1179 @@ there are also two spin states for the positron in the form of v1,v2.\
    4.0057377571194363`*^9, 4.005737826347948*^9}, {4.005738042677601*^9, 
    4.005738077960209*^9}},ExpressionUUID->"96b4c7b6-77fc-2c4d-aa9a-\
 98640be117f5"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Mission 3:", "Section",
+ CellChangeTimes->{{4.005738617812954*^9, 
+  4.0057386204872875`*^9}},ExpressionUUID->"8651b156-35b8-ef4b-986a-\
+6ac1eb8b2bcb"],
+
+Cell["\<\
+1.Predict: 
+Option one would be the correct coupling since this J is conserved and that\
+\[CloseCurlyQuote]s a requirement for the coupling to the electromagnetic \
+field, and since it can provide us with gauge invariance that the \
+\[OpenCurlyDoubleQuote]photon rule\[CloseCurlyDoubleQuote] is closely related \
+to.\
+\>", "Text",
+ CellChangeTimes->{{4.005738624657833*^9, 4.0057386349014816`*^9}, {
+  4.005740534262377*^9, 
+  4.0057405453124733`*^9}},ExpressionUUID->"fd6f5239-016a-dd4e-ac42-\
+e7bb7afe8758"],
+
+Cell["2. Compute: ", "Text",
+ CellChangeTimes->{{4.005741108563139*^9, 
+  4.005741115934002*^9}},ExpressionUUID->"946cd666-9049-9144-8c07-\
+bb4551a5b79d"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+     "===", "===", "===", "=="}], "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"MISSION", " ", "3"}], "-", 
+     RowBox[{"PART", " ", "2"}]}], ":", 
+    RowBox[{"THE", " ", "CURRENT", " ", "TEST"}]}], "*)"}], 
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+     "===", "===", "===", "=="}], "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{
+   "1.", " ", "Define", " ", "incoming", " ", "and", " ", "outgoing", " ", 
+    "momenta"}], "*)"}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{"k", "=", "2"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"m", "=", "1"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"theta", "=", 
+     RowBox[{"Pi", "/", "6"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"energy", "=", 
+     RowBox[{"Sqrt", "[", 
+      RowBox[{
+       RowBox[{"m", "^", "2"}], "+", 
+       RowBox[{"k", "^", "2"}]}], "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"pIn", "=", 
+     RowBox[{"{", 
+      RowBox[{"energy", ",", "0", ",", "0", ",", "k"}], "}"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"pOut", "=", 
+     RowBox[{"{", 
+      RowBox[{"energy", ",", 
+       RowBox[{"k", " ", 
+        RowBox[{"Sin", "[", "theta", "]"}]}], ",", "0", ",", 
+       RowBox[{"k", " ", 
+        RowBox[{"Cos", "[", "theta", "]"}]}]}], "}"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"qvec", "=", 
+     RowBox[{"pOut", "-", "pIn"}]}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"2.", " ", "Construct", " ", 
+     RowBox[{"p", ".", "sigma"}], " ", "and", " ", 
+     RowBox[{"p", ".", "sigmatilde"}]}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"pSigma", "[", "pp_", "]"}], ":=", 
+     RowBox[{"Sum", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{"lower", "[", "pp", "]"}], "[", 
+         RowBox[{"[", "mu", "]"}], "]"}], " ", 
+        RowBox[{"\[Sigma]", "[", 
+         RowBox[{"[", "mu", "]"}], "]"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"mu", ",", "4"}], "}"}]}], "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"pSigmabar", "[", "pp_", "]"}], ":=", 
+     RowBox[{"Sum", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{"lower", "[", "pp", "]"}], "[", 
+         RowBox[{"[", "mu", "]"}], "]"}], " ", 
+        RowBox[{"\[Sigma]bar", "[", 
+         RowBox[{"[", "mu", "]"}], "]"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"mu", ",", "4"}], "}"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "3.", " ", "Construct", " ", "spinors", " ", "for", " ", "both", " ", 
+     "momenta"}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"spinor", "[", 
+      RowBox[{"pp_", ",", "xi_"}], "]"}], ":=", 
+     RowBox[{"Join", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"MatrixPower", "[", 
+         RowBox[{
+          RowBox[{"pSigma", "[", "pp", "]"}], ",", 
+          RowBox[{"1", "/", "2"}]}], "]"}], ".", "xi"}], ",", 
+       RowBox[{
+        RowBox[{"MatrixPower", "[", 
+         RowBox[{
+          RowBox[{"pSigmabar", "[", "pp", "]"}], ",", 
+          RowBox[{"1", "/", "2"}]}], "]"}], ".", "xi"}]}], "]"}]}], ";"}], 
+   "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"xis", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"1", ",", "0"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", "1"}], "}"}]}], "}"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"uIn", "=", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"spinor", "[", 
+        RowBox[{"pIn", ",", "#"}], "]"}], "&"}], "/@", "xis"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"uOut", "=", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"spinor", "[", 
+        RowBox[{"pOut", ",", "#"}], "]"}], "&"}], "/@", "xis"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"4.", " ", "Candidate", " ", 
+       RowBox[{"(", "a", ")"}]}], ":", 
+      RowBox[{"J", "^", "mu"}]}], "=", 
+     RowBox[{"ubar", 
+      RowBox[{"(", 
+       RowBox[{"p", "'"}], ")"}], " ", 
+      RowBox[{"gamma", "^", "mu"}], " ", "u", 
+      RowBox[{"(", "p", ")"}]}]}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"currentA", "[", 
+      RowBox[{"r_", ",", "s_"}], "]"}], ":=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"bar", "[", 
+         RowBox[{"uOut", "[", 
+          RowBox[{"[", "r", "]"}], "]"}], "]"}], ".", 
+        RowBox[{"\[Gamma]", "[", 
+         RowBox[{"[", "mu", "]"}], "]"}], ".", 
+        RowBox[{"uIn", "[", 
+         RowBox[{"[", "s", "]"}], "]"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"mu", ",", "4"}], "}"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"5.", " ", "Candidate", " ", 
+       RowBox[{"(", "b", ")"}]}], ":", 
+      RowBox[{"J", "^", "mu"}]}], "=", 
+     RowBox[{"ubar", 
+      RowBox[{"(", 
+       RowBox[{"p", "'"}], ")"}], " ", "u", 
+      RowBox[{"(", "p", ")"}], " ", 
+      RowBox[{"p", "^", "mu"}]}]}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"currentB", "[", 
+      RowBox[{"r_", ",", "s_"}], "]"}], ":=", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"bar", "[", 
+         RowBox[{"uOut", "[", 
+          RowBox[{"[", "r", "]"}], "]"}], "]"}], ".", 
+        RowBox[{"uIn", "[", 
+         RowBox[{"[", "s", "]"}], "]"}]}], ")"}], " ", "pIn"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"6.", " ", "Calculate", " ", "q_mu", " ", 
+     RowBox[{"J", "^", "mu"}], " ", "for", " ", "all", " ", "four", " ", 
+     "spin", " ", "combinations"}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"qJA", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"Chop", "[", 
+        RowBox[{"N", "[", 
+         RowBox[{
+          RowBox[{"lower", "[", "qvec", "]"}], ".", 
+          RowBox[{"currentA", "[", 
+           RowBox[{"r", ",", "s"}], "]"}]}], "]"}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"r", ",", "2"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"s", ",", "2"}], "}"}]}], "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"qJB", "=", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"Chop", "[", 
+        RowBox[{"N", "[", 
+         RowBox[{
+          RowBox[{"lower", "[", "qvec", "]"}], ".", 
+          RowBox[{"currentB", "[", 
+           RowBox[{"r", ",", "s"}], "]"}]}], "]"}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"r", ",", "2"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"s", ",", "2"}], "}"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"7.", " ", "Display", " ", "results"}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", "\"\<Coupling (a):\>\"", "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"MatrixForm", "[", "qJA", "]"}], "]"}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", "\"\<Coupling (b):\>\"", "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"MatrixForm", "[", "qJB", "]"}], "]"}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"8.", " ", "Verification"}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"check", "[", 
+     RowBox[{"\"\<Coupling (a): photon rule\>\"", ",", 
+      RowBox[{"qJA", "==", 
+       RowBox[{"ConstantArray", "[", 
+        RowBox[{"0", ",", 
+         RowBox[{"{", 
+          RowBox[{"2", ",", "2"}], "}"}]}], "]"}]}]}], "]"}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"check", "[", 
+     RowBox[{"\"\<Coupling (b): photon rule violated\>\"", ",", 
+      RowBox[{"qJB", "!=", 
+       RowBox[{"ConstantArray", "[", 
+        RowBox[{"0", ",", 
+         RowBox[{"{", 
+          RowBox[{"2", ",", "2"}], "}"}]}], "]"}]}]}], "]"}], ";"}], 
+   "\n"}]}]], "Input",
+ CellChangeTimes->{{4.005742169224676*^9, 4.005742169224676*^9}},
+ CellLabel->"In[85]:=",ExpressionUUID->"28571d1b-32e8-434e-81fb-b408ea845081"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"Coupling (a):\"\>"], "Print",
+ CellChangeTimes->{4.0057421699630547`*^9},
+ CellLabel->
+  "During evaluation of \
+In[85]:=",ExpressionUUID->"08f52f2d-7e62-7a4c-8e93-e448f46d56a0"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {"0", "0"},
+     {"0", "0"}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Print",
+ CellChangeTimes->{4.005742169966057*^9},
+ CellLabel->
+  "During evaluation of \
+In[85]:=",ExpressionUUID->"85b2d8ff-b042-dd4a-83cc-af4a74d1868c"],
+
+Cell[BoxData["\<\"Coupling (b):\"\>"], "Print",
+ CellChangeTimes->{4.0057421699682903`*^9},
+ CellLabel->
+  "During evaluation of \
+In[85]:=",ExpressionUUID->"a9dddaeb-4f44-6448-9a3a-28dc3290cb89"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {"1.1605424576688612`", "0.33120341636103995`"},
+     {
+      RowBox[{"-", "0.33120341636104006`"}], "1.1605424576688612`"}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Print",
+ CellChangeTimes->{4.005742169969797*^9},
+ CellLabel->
+  "During evaluation of \
+In[85]:=",ExpressionUUID->"e672c91e-ba6e-0f4d-8119-4ed939af4bbe"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Coupling (a): photon rule\"\>", 
+   "\[InvisibleSpace]", "\<\": \"\>", "\[InvisibleSpace]", "True"}],
+  SequenceForm["Coupling (a): photon rule", ": ", True],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005742169972801*^9},
+ CellLabel->
+  "During evaluation of \
+In[85]:=",ExpressionUUID->"7e4b4eab-3c76-5f4c-92cc-89471e648997"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Coupling (b): photon rule violated\"\>", 
+   "\[InvisibleSpace]", "\<\": \"\>", "\[InvisibleSpace]", "True"}],
+  SequenceForm["Coupling (b): photon rule violated", ": ", True],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005742169974802*^9},
+ CellLabel->
+  "During evaluation of \
+In[85]:=",ExpressionUUID->"9ebefccd-e500-af4e-a4c6-d494bac14123"]
 }, Open  ]]
+}, Open  ]],
+
+Cell[TextData[{
+ "3. Prove:\nStarting with the Dirac equation for the incoming spinor ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"(", 
+         RowBox[{
+           StyleBox["u", "TI"], "(", 
+           StyleBox["p", "TI"], ")"}], ")"}], TraditionalForm], 
+     "errors" -> {}, "input" -> "(u(p))", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "9a2bf180-2639-4044-b89f-9d692b6757fe"],
+ ",\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"[", 
+         RowBox[{
+           RowBox[{"(", 
+             RowBox[{
+               SuperscriptBox["\[Gamma]", "\[Mu]"], 
+               SubscriptBox[
+                StyleBox["p", "TI"], "\[Mu]"], "-", 
+               StyleBox["m", "TI"]}], ")"}], 
+           StyleBox["u", "TI"], 
+           RowBox[{"(", 
+             StyleBox["p", "TI"], ")"}], "\[LongEqual]", "0", ","}], "]"}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "[\n(\\gamma^\\mu p_\\mu-m)u(p)=0,\n]", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "87762b73-b284-dc42-a833-7904bc6172c8"],
+ "\nmultiply from the left by ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"(", 
+         RowBox[{
+           OverscriptBox[
+            StyleBox["u", "TI"], "_"], "(", 
+           SuperscriptBox[
+            StyleBox["p", "TI"], "\[Prime]"], ")"}], ")"}], TraditionalForm], 
+     "errors" -> {}, "input" -> "(\\bar u(p'))", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "dd7bb499-242a-a441-b767-36bde816cb53"],
+ ":\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"[", 
+         RowBox[{
+           UnderscriptBox[
+            UnderscriptBox[
+             RowBox[{
+               OverscriptBox[
+                StyleBox["u", "TI"], "_"], 
+               RowBox[{"(", 
+                 SuperscriptBox[
+                  StyleBox["p", "TI"], "\[Prime]"], ")"}], 
+               SuperscriptBox["\[Gamma]", "\[Mu]"], 
+               SubscriptBox[
+                StyleBox["p", "TI"], "\[Mu]"], " ", 
+               StyleBox["u", "TI"], 
+               RowBox[{"(", 
+                 StyleBox["p", "TI"], ")"}], "-", 
+               StyleBox["m", "TI"], 
+               OverscriptBox[
+                StyleBox["u", "TI"], "_"], 
+               RowBox[{"(", 
+                 SuperscriptBox[
+                  StyleBox["p", "TI"], "\[Prime]"], ")"}], 
+               StyleBox["u", "TI"], 
+               RowBox[{"(", 
+                 StyleBox["p", "TI"], ")"}]}], "\[UnderBrace]", 
+             LimitsPositioning -> False], 
+            StyleBox["A", "TI"], LimitsPositioning -> False], "\[LongEqual]", 
+           "0. ", 
+           StyleBox["A", "TI"]}], "]"}], TraditionalForm], "errors" -> {}, 
+     "input" -> 
+     "[\n\\underbrace{\\bar u(p')\\gamma^\\mu p_\\mu\\,u(p)\n-m\\bar \
+u(p')u(p)}_{A}=0. \\\n\\tag{A}\n]", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "1b6fa519-9702-d745-b9fc-0e9c8517050a"],
+ "\n\nNext, the adjoint Dirac equation for the outgoing spinor ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"(", 
+         RowBox[{
+           OverscriptBox[
+            StyleBox["u", "TI"], "_"], "(", 
+           SuperscriptBox[
+            StyleBox["p", "TI"], "\[Prime]"], ")"}], ")"}], TraditionalForm], 
+     "errors" -> {}, "input" -> "(\\bar u(p'))", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "677bf753-e0d8-c543-94aa-9da0634e3a2e"],
+ " is\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"[", 
+         RowBox[{
+           OverscriptBox[
+            StyleBox["u", "TI"], "_"], 
+           RowBox[{"(", 
+             SuperscriptBox[
+              StyleBox["p", "TI"], "\[Prime]"], ")"}], 
+           RowBox[{"(", 
+             RowBox[{
+               SuperscriptBox["\[Gamma]", "\[Mu]"], 
+               SubsuperscriptBox[
+                StyleBox["p", "TI"], "\[Mu]", "\[Prime]"], "-", 
+               StyleBox["m", "TI"]}], ")"}], "\[LongEqual]", "0."}], "]"}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "[\n\\bar u(p')(\\gamma^\\mu p'_\\mu-m)=0.\n]", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "8c3bd2a6-e96b-8244-874e-2f75b8904773"],
+ "\n\nMultiplying from the right by ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"(", 
+         RowBox[{
+           StyleBox["u", "TI"], "(", 
+           StyleBox["p", "TI"], ")"}], ")"}], TraditionalForm], 
+     "errors" -> {}, "input" -> "(u(p))", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "93236c97-f3a7-6545-9f09-014fb51c1fa3"],
+ ", we obtain\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"[", 
+         RowBox[{
+           UnderscriptBox[
+            UnderscriptBox[
+             RowBox[{
+               OverscriptBox[
+                StyleBox["u", "TI"], "_"], 
+               RowBox[{"(", 
+                 SuperscriptBox[
+                  StyleBox["p", "TI"], "\[Prime]"], ")"}], 
+               SuperscriptBox["\[Gamma]", "\[Mu]"], 
+               SubsuperscriptBox[
+                StyleBox["p", "TI"], "\[Mu]", "\[Prime]"], " ", 
+               StyleBox["u", "TI"], 
+               RowBox[{"(", 
+                 StyleBox["p", "TI"], ")"}], "-", 
+               StyleBox["m", "TI"], 
+               OverscriptBox[
+                StyleBox["u", "TI"], "_"], 
+               RowBox[{"(", 
+                 SuperscriptBox[
+                  StyleBox["p", "TI"], "\[Prime]"], ")"}], 
+               StyleBox["u", "TI"], 
+               RowBox[{"(", 
+                 StyleBox["p", "TI"], ")"}]}], "\[UnderBrace]", 
+             LimitsPositioning -> False], 
+            StyleBox["B", "TI"], LimitsPositioning -> False], "\[LongEqual]", 
+           "0. ", 
+           StyleBox["B", "TI"]}], "]"}], TraditionalForm], "errors" -> {}, 
+     "input" -> 
+     "[\n\\underbrace{\\bar u(p')\\gamma^\\mu p'_\\mu\\,u(p)\n-m\\bar \
+u(p')u(p)}_{B}=0. \\\n\\tag{B}\n]", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "0f7dd528-4808-0a4d-a499-81e387bfebe0"],
+ "\n\nSubtracting equation (A) from equation (B),\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"[", 
+         Cell[
+          BoxData[
+           FormBox[
+            GridBox[{{
+               Cell[
+                TextData[{" ", 
+                  Cell[
+                   BoxData[
+                    RowBox[{
+                    StyleBox["B", "TI"], "-", 
+                    StyleBox["A", "TI"]}]], "InlineFormula"], " "}]], 
+               Cell[
+                TextData[{" ", 
+                  Cell[
+                   BoxData[
+                    RowBox[{"\[LongEqual]", 
+                    OverscriptBox[
+                    StyleBox["u", "TI"], "_"], 
+                    RowBox[{"(", 
+                    SuperscriptBox[
+                    StyleBox["p", "TI"], "\[Prime]"], ")"}], 
+                    RowBox[{"(", 
+                    RowBox[{
+                    SuperscriptBox["\[Gamma]", "\[Mu]"], 
+                    SubsuperscriptBox[
+                    StyleBox["p", "TI"], "\[Mu]", "\[Prime]"], "-", 
+                    SuperscriptBox["\[Gamma]", "\[Mu]"], 
+                    SubscriptBox[
+                    StyleBox["p", "TI"], "\[Mu]"]}], ")"}], 
+                    StyleBox["u", "TI"], 
+                    RowBox[{"(", 
+                    StyleBox["p", "TI"], ")"}]}]], "InlineFormula"], " "}]]}, {
+               Cell[
+                TextData[{" ", 
+                  Cell["\[Null]", "InlineFormula"], " "}]], 
+               Cell[
+                TextData[{" ", 
+                  Cell[
+                   BoxData[
+                    RowBox[{"\[LongEqual]", "0."}]], "InlineFormula"], 
+                  " "}]]}}], TraditionalForm]]], "]"}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "[\n\\begin{aligned}\nB-A\n&=\\bar u(p')(\\gamma^\\mu \
+p'_\\mu-\\gamma^\\mu p_\\mu)u(p)\\\\\n&=0.\n\\end{aligned}\n]", "state" -> 
+     "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "0e95f3cd-3e9c-1749-90e1-78d239bd57cc"],
+ "\n\nSince ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"(", 
+         RowBox[{
+           StyleBox["q", "TI"], "\[LongEqual]", 
+           SuperscriptBox[
+            StyleBox["p", "TI"], "\[Prime]"], "-", 
+           StyleBox["p", "TI"]}], ")"}], TraditionalForm], "errors" -> {}, 
+     "input" -> "(q=p'-p)", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "8c1f0033-869a-5f44-8adc-20cebcea767a"],
+ ", we have ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"(", 
+         RowBox[{
+           SuperscriptBox["\[Gamma]", "\[Mu]"], 
+           SubscriptBox[
+            StyleBox["q", "TI"], "\[Mu]"], "\[LongEqual]", 
+           SuperscriptBox["\[Gamma]", "\[Mu]"], 
+           SubsuperscriptBox[
+            StyleBox["p", "TI"], "\[Mu]", "\[Prime]"], "-", 
+           SuperscriptBox["\[Gamma]", "\[Mu]"], 
+           SubscriptBox[
+            StyleBox["p", "TI"], "\[Mu]"]}], ")"}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "(\\gamma^\\mu q_\\mu=\\gamma^\\mu p'_\\mu-\\gamma^\\mu p_\\mu)", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "4d6609dc-7cf2-9649-ab60-ddc38a48ee97"],
+ ". Therefore,\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"[", 
+         RowBox[{
+           SubscriptBox[
+            StyleBox["q", "TI"], "\[Mu]"], 
+           SuperscriptBox[
+            StyleBox["J", "TI"], "\[Mu]"], "\[LongEqual]", 
+           OverscriptBox[
+            StyleBox["u", "TI"], "_"], 
+           RowBox[{"(", 
+             SuperscriptBox[
+              StyleBox["p", "TI"], "\[Prime]"], ")"}], 
+           SuperscriptBox["\[Gamma]", "\[Mu]"], 
+           SubscriptBox[
+            StyleBox["q", "TI"], "\[Mu]"], " ", 
+           StyleBox["u", "TI"], 
+           RowBox[{"(", 
+             StyleBox["p", "TI"], ")"}], "\[LongEqual]", "0"}], "]"}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "[\n\\boxed{\nq_\\mu J^\\mu\n=\\bar u(p')\\gamma^\\mu q_\\mu\\,u(p)\n=0\n\
+}\n]", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "ade6de5e-b7b5-2940-ab76-073385712d03"],
+ "\n\nwhich is precisely the required photon rule for coupling (a). "
+}], "Text",
+ CellChangeTimes->{{4.00574353486644*^9, 4.005743675457388*^9}, {
+  4.005743917733286*^9, 4.0057439257938766`*^9}, {4.005743969998001*^9, 
+  4.005743975836668*^9}, {4.005744049670702*^9, 
+  4.0057440920994453`*^9}},ExpressionUUID->"97b9d2dd-eb89-7849-976d-\
+7f9a45239af6"],
+
+Cell[TextData[{
+ "4. Meaning:\nWe are given the local gauge transformation\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"[", 
+         RowBox[{"\[Psi]", 
+           RowBox[{"(", 
+             StyleBox["x", "TI"], ")"}], "\[LongRightArrow]", 
+           SuperscriptBox[
+            StyleBox["e", "TI"], 
+            RowBox[{
+              StyleBox["i", "TI"], "\[Alpha]", 
+              RowBox[{"(", 
+                StyleBox["x", "TI"], ")"}]}]], "\[Psi]", 
+           RowBox[{"(", 
+             StyleBox["x", "TI"], ")"}], ","}], "]"}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "[\n\\psi(x)\\longrightarrow e^{i\\alpha(x)}\\psi(x),\n]", "state" -> 
+     "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "d8aeef58-ae16-2a48-a2f5-9d721747ac51"],
+ "\n\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"[", 
+         RowBox[{
+           OverscriptBox["\[Psi]", "_"], 
+           RowBox[{"(", 
+             StyleBox["x", "TI"], ")"}], "\[LongRightArrow]", 
+           SuperscriptBox[
+            StyleBox["e", "TI"], 
+            RowBox[{"-", 
+              StyleBox["i", "TI"], "\[Alpha]", 
+              RowBox[{"(", 
+                StyleBox["x", "TI"], ")"}]}]], 
+           OverscriptBox["\[Psi]", "_"], 
+           RowBox[{"(", 
+             StyleBox["x", "TI"], ")"}], ","}], "]"}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "[\n\\bar\\psi(x)\\longrightarrow e^{-i\\alpha(x)}\\bar\\psi(x),\n]", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "a165c446-6c4d-3a49-806a-6c6ec42b5cec"],
+ "\n\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"[", 
+         RowBox[{
+           SubscriptBox[
+            StyleBox["A", "TI"], "\[Mu]"], 
+           RowBox[{"(", 
+             StyleBox["x", "TI"], ")"}], "\[LongRightArrow]", 
+           SubscriptBox[
+            StyleBox["A", "TI"], "\[Mu]"], 
+           RowBox[{"(", 
+             StyleBox["x", "TI"], ")"}], "+", 
+           FractionBox["1", 
+            StyleBox["e", "TI"]], 
+           SubscriptBox["\[PartialD]", "\[Mu]"], "\[Alpha]", 
+           RowBox[{"(", 
+             StyleBox["x", "TI"], ")"}], "."}], "]"}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "[\nA_\\mu(x)\\longrightarrow A_\\mu(x)\n\
++\\frac{1}{e}\\partial_\\mu\\alpha(x).\n]", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "af12e9c3-a06a-a240-9928-a1b0fd66f8da"],
+ "\n\nWe will examine how each candidate coupling transforms.\n1. Coupling \
+(a): The covariant derivative\nThe first coupling is\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"[", 
+         RowBox[{
+           SubscriptBox[
+            StyleBox["L", "TI"], 
+            StyleBox["a", "TI"]], "\[LongEqual]", 
+           OverscriptBox["\[Psi]", "_"], 
+           StyleBox["i", "TI"], 
+           SuperscriptBox["\[Gamma]", "\[Mu]"], 
+           SubscriptBox[
+            StyleBox["D", "TI"], "\[Mu]"], "\[Psi]", ",    ", 
+           SubscriptBox[
+            StyleBox["D", "TI"], "\[Mu]"], "\[LongEqual]", 
+           SubscriptBox["\[PartialD]", "\[Mu]"], "-", 
+           StyleBox["i", "TI"], 
+           StyleBox["e", "TI"], 
+           SubscriptBox[
+            StyleBox["A", "TI"], "\[Mu]"], "."}], "]"}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "[\n\\mathcal L_a=\\bar\\psi i\\gamma^\\mu D_\\mu\\psi,\n\\qquad\n\
+D_\\mu=\\partial_\\mu-ieA_\\mu.\n]", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "92db8415-e33d-874d-83d7-71b465f20e77"],
+ "\n\nUnder the gauge transformation,\n[\n\\begin{aligned}\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubsuperscriptBox[
+          StyleBox["D", "TI"], "\[Mu]", "\[Prime]"], 
+         SuperscriptBox["\[Psi]", "\[Prime]"], "\[LongEqual]", 
+         RowBox[{"(", 
+           RowBox[{
+             SubscriptBox["\[PartialD]", "\[Mu]"], "-", 
+             StyleBox["i", "TI"], 
+             StyleBox["e", "TI"], 
+             SubsuperscriptBox[
+              StyleBox["A", "TI"], "\[Mu]", "\[Prime]"]}], ")"}], 
+         SuperscriptBox[
+          StyleBox["e", "TI"], 
+          RowBox[{
+            StyleBox["i", "TI"], "\[Alpha]", 
+            RowBox[{"(", 
+              StyleBox["x", "TI"], ")"}]}]], "\[Psi]", "\n"}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "D'_\\mu\\psi'\n&=\\left(\\partial_\\mu-ieA'_\\mu\\right)\n\
+e^{i\\alpha(x)}\\psi\\\\", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "fa02bb80-f99b-8c4e-92e9-0fa543814add"],
+ "\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"\[LongEqual]", 
+         RowBox[{"(", 
+           RowBox[{
+             SubscriptBox["\[PartialD]", "\[Mu]"], "-", 
+             StyleBox["i", "TI"], 
+             StyleBox["e", "TI"], 
+             SubscriptBox[
+              StyleBox["A", "TI"], "\[Mu]"], "-", 
+             StyleBox["i", "TI"], 
+             SubscriptBox["\[PartialD]", "\[Mu]"], "\[Alpha]"}], ")"}], 
+         SuperscriptBox[
+          StyleBox["e", "TI"], 
+          RowBox[{
+            StyleBox["i", "TI"], "\[Alpha]", 
+            RowBox[{"(", 
+              StyleBox["x", "TI"], ")"}]}]], "\[Psi]", "\n"}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "&=\\left(\\partial_\\mu-ieA_\\mu-i\\partial_\\mu\\alpha\\right)\n\
+e^{i\\alpha(x)}\\psi\\\\", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "101ad7b5-dd7b-2b46-8274-6d7b7d0288f4"],
+ "\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"\[LongEqual]", 
+         SuperscriptBox[
+          StyleBox["e", "TI"], 
+          RowBox[{
+            StyleBox["i", "TI"], "\[Alpha]", 
+            RowBox[{"(", 
+              StyleBox["x", "TI"], ")"}]}]], 
+         RowBox[{"(", 
+           RowBox[{
+             SubscriptBox["\[PartialD]", "\[Mu]"], "-", 
+             StyleBox["i", "TI"], 
+             StyleBox["e", "TI"], 
+             SubscriptBox[
+              StyleBox["A", "TI"], "\[Mu]"]}], ")"}], "\[Psi]", "\n"}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "&=e^{i\\alpha(x)}\n\\left(\\partial_\\mu-ieA_\\mu\\right)\\psi\\\\", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "98fa7a87-4977-f349-9888-7bcb4b7df512"],
+ "\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"\[LongEqual]", 
+         SuperscriptBox[
+          StyleBox["e", "TI"], 
+          RowBox[{
+            StyleBox["i", "TI"], "\[Alpha]", 
+            RowBox[{"(", 
+              StyleBox["x", "TI"], ")"}]}]], 
+         SubscriptBox[
+          StyleBox["D", "TI"], "\[Mu]"], "\[Psi]", "."}], TraditionalForm], 
+     "errors" -> {}, "input" -> "&=e^{i\\alpha(x)}D_\\mu\\psi.", "state" -> 
+     "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "17101381-8ed8-bb43-b89b-3b01d8678955"],
+ "\n\nTherefore,\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubsuperscriptBox[
+          StyleBox["L", "TI"], 
+          StyleBox["a", "TI"], "\[Prime]"], "\[LongEqual]", 
+         SuperscriptBox[
+          OverscriptBox["\[Psi]", "_"], "\[Prime]"], 
+         StyleBox["i", "TI"], 
+         SuperscriptBox["\[Gamma]", "\[Mu]"], 
+         SubsuperscriptBox[
+          StyleBox["D", "TI"], "\[Mu]", "\[Prime]"], 
+         SuperscriptBox["\[Psi]", "\[Prime]"], "\n"}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "\\mathcal L'_a\n&=\\bar\\psi' i\\gamma^\\mu D'_\\mu\\psi'\\\\", "state" -> 
+     "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "0b712ead-811d-fa44-b906-34372d98b871"],
+ "\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"\[LongEqual]", 
+         SuperscriptBox[
+          StyleBox["e", "TI"], 
+          RowBox[{"-", 
+            StyleBox["i", "TI"], "\[Alpha]"}]], 
+         OverscriptBox["\[Psi]", "_"], " ", 
+         StyleBox["i", "TI"], 
+         SuperscriptBox["\[Gamma]", "\[Mu]"], 
+         SuperscriptBox[
+          StyleBox["e", "TI"], 
+          RowBox[{
+            StyleBox["i", "TI"], "\[Alpha]"}]], 
+         SubscriptBox[
+          StyleBox["D", "TI"], "\[Mu]"], "\[Psi]", "\n"}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "&=e^{-i\\alpha}\\bar\\psi\\,\ni\\gamma^\\mu \
+e^{i\\alpha}D_\\mu\\psi\\\\", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "c9e9ce93-a087-6b48-8430-182c7e24c1f9"],
+ "\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"\[LongEqual]", 
+         OverscriptBox["\[Psi]", "_"], 
+         StyleBox["i", "TI"], 
+         SuperscriptBox["\[Gamma]", "\[Mu]"], 
+         SubscriptBox[
+          StyleBox["D", "TI"], "\[Mu]"], "\[Psi]", "\n"}], TraditionalForm], 
+     "errors" -> {}, "input" -> "&=\\bar\\psi i\\gamma^\\mu D_\\mu\\psi\\\\", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "03735410-8303-3249-89fa-73498d6a4a69"],
+ "\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"\[LongEqual]", 
+         SubscriptBox[
+          StyleBox["L", "TI"], 
+          StyleBox["a", "TI"]], "."}], TraditionalForm], "errors" -> {}, 
+     "input" -> "&=\\mathcal L_a.", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "b3027393-afb5-cc40-b650-84c8488dd5f2"],
+ "\nThus,\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"[", 
+         RowBox[{
+           SubsuperscriptBox[
+            StyleBox["L", "TI"], 
+            StyleBox["a", "TI"], "\[Prime]"], "\[LongEqual]", 
+           SubscriptBox[
+            StyleBox["L", "TI"], 
+            StyleBox["a", "TI"]]}], "]"}], TraditionalForm], "errors" -> {}, 
+     "input" -> "[\n\\boxed{\\mathcal L'_a=\\mathcal L_a}\n]", "state" -> 
+     "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "9bfc2491-bc62-344d-bf55-5c04e53060e1"],
+ "\n\nThe first coupling is gauge invariant.\n2. Coupling (b): Ordinary \
+derivative\nThe second coupling is\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"[", 
+         RowBox[{
+           SubscriptBox[
+            StyleBox["L", "TI"], 
+            StyleBox["b", "TI"]], "\[LongEqual]", 
+           OverscriptBox["\[Psi]", "_"], 
+           SubscriptBox[
+            StyleBox["A", "TI"], "\[Mu]"], 
+           StyleBox["i", "TI"], 
+           SuperscriptBox["\[PartialD]", "\[Mu]"], "\[Psi]", "."}], "]"}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "[\n\\mathcal L_b=\\bar\\psi A_\\mu i\\partial^\\mu\\psi.\n]", "state" -> 
+     "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "da4e87c0-09ea-774e-a44e-4091f5f81816"],
+ "\n\nUnder the same transformation,\n\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubsuperscriptBox[
+          StyleBox["L", "TI"], 
+          StyleBox["b", "TI"], "\[Prime]"], "\[LongEqual]", 
+         SuperscriptBox[
+          OverscriptBox["\[Psi]", "_"], "\[Prime]"], 
+         SubsuperscriptBox[
+          StyleBox["A", "TI"], "\[Mu]", "\[Prime]"], 
+         StyleBox["i", "TI"], 
+         SuperscriptBox["\[PartialD]", "\[Mu]"], 
+         SuperscriptBox["\[Psi]", "\[Prime]"], "\n"}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "\\mathcal L'_b\n&=\\bar\\psi' A'_\\mu i\\partial^\\mu\\psi'\\\\", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "73e6d28e-736b-bc43-8000-a1d1470b6144"],
+ "\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"\[LongEqual]", 
+         SuperscriptBox[
+          StyleBox["e", "TI"], 
+          RowBox[{"-", 
+            StyleBox["i", "TI"], "\[Alpha]"}]], 
+         OverscriptBox["\[Psi]", "_"], 
+         RowBox[{"(", 
+           RowBox[{
+             SubscriptBox[
+              StyleBox["A", "TI"], "\[Mu]"], "+", 
+             FractionBox["1", 
+              StyleBox["e", "TI"]], 
+             SubscriptBox["\[PartialD]", "\[Mu]"], "\[Alpha]"}], ")"}], 
+         StyleBox["i", "TI"], 
+         SuperscriptBox["\[PartialD]", "\[Mu]"], 
+         RowBox[{"(", 
+           RowBox[{
+             SuperscriptBox[
+              StyleBox["e", "TI"], 
+              RowBox[{
+                StyleBox["i", "TI"], "\[Alpha]"}]], "\[Psi]"}], ")"}], "."}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "&=e^{-i\\alpha}\\bar\\psi\n\
+\\left(A_\\mu+\\frac{1}{e}\\partial_\\mu\\alpha\\right)\ni\\partial^\\mu(e^{i\
+\\alpha}\\psi).", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "5b4fb737-5876-bd49-8eb9-4de9829fd06a"],
+ "\nUsing the product rule,\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"[", 
+         RowBox[{
+           StyleBox["i", "TI"], 
+           SuperscriptBox["\[PartialD]", "\[Mu]"], 
+           RowBox[{"(", 
+             RowBox[{
+               SuperscriptBox[
+                StyleBox["e", "TI"], 
+                RowBox[{
+                  StyleBox["i", "TI"], "\[Alpha]"}]], "\[Psi]"}], ")"}], 
+           "\[LongEqual]", 
+           SuperscriptBox[
+            StyleBox["e", "TI"], 
+            RowBox[{
+              StyleBox["i", "TI"], "\[Alpha]"}]], 
+           RowBox[{"(", 
+             RowBox[{
+               StyleBox["i", "TI"], 
+               SuperscriptBox["\[PartialD]", "\[Mu]"], "\[Psi]", "-", 
+               RowBox[{"(", 
+                 RowBox[{
+                   SuperscriptBox["\[PartialD]", "\[Mu]"], "\[Alpha]"}], 
+                 ")"}], "\[Psi]"}], ")"}], ","}], "]"}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "[\ni\\partial^\\mu(e^{i\\alpha}\\psi)\n=e^{i\\alpha}\n\
+\\left(i\\partial^\\mu\\psi\n-(\\partial^\\mu\\alpha)\\psi\\right),\n]", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "4a1ad0f6-b828-1e42-988f-0558d551f52b"],
+ "\n\nwe obtain\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubsuperscriptBox[
+          StyleBox["L", "TI"], 
+          StyleBox["b", "TI"], "\[Prime]"], "\[LongEqual]", 
+         OverscriptBox["\[Psi]", "_"], 
+         RowBox[{"(", 
+           RowBox[{
+             SubscriptBox[
+              StyleBox["A", "TI"], "\[Mu]"], "+", 
+             FractionBox["1", 
+              StyleBox["e", "TI"]], 
+             SubscriptBox["\[PartialD]", "\[Mu]"], "\[Alpha]"}], ")"}], 
+         RowBox[{"(", 
+           RowBox[{
+             StyleBox["i", "TI"], 
+             SuperscriptBox["\[PartialD]", "\[Mu]"], "\[Psi]", "-", 
+             RowBox[{"(", 
+               RowBox[{
+                 SuperscriptBox["\[PartialD]", "\[Mu]"], "\[Alpha]"}], ")"}], 
+             "\[Psi]"}], ")"}], "\n"}], TraditionalForm], "errors" -> {}, 
+     "input" -> 
+     "\\mathcal L'_b\n={}&\\bar\\psi\n\
+\\left(A_\\mu+\\frac{1}{e}\\partial_\\mu\\alpha\\right)\n\
+\\left(i\\partial^\\mu\\psi\n-(\\partial^\\mu\\alpha)\\psi\\right)\\\\", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "146a1eba-533a-e645-b3b0-66ee3f2b48cd"],
+ "\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"\[LongEqual]", 
+         SubscriptBox[
+          StyleBox["L", "TI"], 
+          StyleBox["b", "TI"]], "+", 
+         FractionBox[
+          StyleBox["i", "TI"], 
+          StyleBox["e", "TI"]], 
+         OverscriptBox["\[Psi]", "_"], 
+         RowBox[{"(", 
+           RowBox[{
+             SubscriptBox["\[PartialD]", "\[Mu]"], "\[Alpha]"}], ")"}], 
+         SuperscriptBox["\[PartialD]", "\[Mu]"], "\[Psi]", "\n"}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "={}&\\mathcal L_b\n+\\frac{i}{e}\\bar\\psi(\\partial_\\mu\\alpha)\n\
+\\partial^\\mu\\psi\\\\", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "06965a3e-86e5-d847-8843-06973283afec"],
+ "\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"-", 
+         OverscriptBox["\[Psi]", "_"], 
+         SubscriptBox[
+          StyleBox["A", "TI"], "\[Mu]"], 
+         RowBox[{"(", 
+           RowBox[{
+             SuperscriptBox["\[PartialD]", "\[Mu]"], "\[Alpha]"}], ")"}], 
+         "\[Psi]", "-", 
+         FractionBox["1", 
+          StyleBox["e", "TI"]], 
+         OverscriptBox["\[Psi]", "_"], 
+         RowBox[{"(", 
+           RowBox[{
+             SubscriptBox["\[PartialD]", "\[Mu]"], "\[Alpha]"}], ")"}], 
+         RowBox[{"(", 
+           RowBox[{
+             SuperscriptBox["\[PartialD]", "\[Mu]"], "\[Alpha]"}], ")"}], 
+         "\[Psi]", "."}], TraditionalForm], "errors" -> {}, "input" -> 
+     "&-\\bar\\psi A_\\mu(\\partial^\\mu\\alpha)\\psi\n\
+-\\frac{1}{e}\\bar\\psi\n\
+(\\partial_\\mu\\alpha)(\\partial^\\mu\\alpha)\\psi.", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "ad20d0ac-c25d-4240-b1f9-8ecd687d8788"],
+ "\nConsequently,\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubsuperscriptBox[
+          StyleBox["L", "TI"], 
+          StyleBox["b", "TI"], "\[Prime]"], "\[LongEqual]", 
+         SubscriptBox[
+          StyleBox["L", "TI"], 
+          StyleBox["b", "TI"]], "+", "\[CapitalDelta]", 
+         SubscriptBox[
+          StyleBox["L", "TI"], 
+          StyleBox["b", "TI"]]}], TraditionalForm], "errors" -> {}, "input" -> 
+     "\\boxed{\n\\mathcal L'_b=\\mathcal L_b+\\Delta\\mathcal L_b\n}", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "7b32fb8f-b140-5340-8ec9-5aa886dccb2e"],
+ "\nwhere\n",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    TemplateBox[<|"boxes" -> FormBox[
+        RowBox[{"[", 
+          RowBox[{"\[CapitalDelta]", 
+            SubscriptBox[
+             StyleBox["L", "TI"], 
+             StyleBox["b", "TI"]], "\[LongEqual]", 
+            FractionBox[
+             StyleBox["i", "TI"], 
+             StyleBox["e", "TI"]], 
+            OverscriptBox["\[Psi]", "_"], 
+            RowBox[{"(", 
+              RowBox[{
+                SubscriptBox["\[PartialD]", "\[Mu]"], "\[Alpha]"}], ")"}], 
+            SuperscriptBox["\[PartialD]", "\[Mu]"], "\[Psi]", "-", 
+            OverscriptBox["\[Psi]", "_"], 
+            SubscriptBox[
+             StyleBox["A", "TI"], "\[Mu]"], 
+            RowBox[{"(", 
+              RowBox[{
+                SuperscriptBox["\[PartialD]", "\[Mu]"], "\[Alpha]"}], ")"}], 
+            "\[Psi]", "-", 
+            FractionBox["1", 
+             StyleBox["e", "TI"]], 
+            OverscriptBox["\[Psi]", "_"], 
+            RowBox[{"(", 
+              RowBox[{
+                SubscriptBox["\[PartialD]", "\[Mu]"], "\[Alpha]"}], ")"}], 
+            RowBox[{"(", 
+              RowBox[{
+                SuperscriptBox["\[PartialD]", "\[Mu]"], "\[Alpha]"}], ")"}], 
+            "\[Psi]"}]}], TraditionalForm], "errors" -> {}, "input" -> 
+      "[\n\\boxed{\n\\Delta\\mathcal L_b=\n\
+\\frac{i}{e}\\bar\\psi(\\partial_\\mu\\alpha)\\partial^\\mu\\psi\n-\\bar\\psi \
+A_\\mu(\\partial^\\mu\\alpha)\\psi\n\
+-\\frac{1}{e}\\bar\\psi(\\partial_\\mu\\alpha)\n(\\partial^\\mu\\alpha)\\psi\n\
+}", "state" -> "Boxes"|>,
+     "TeXAssistantTemplate"], "]"}], TraditionalForm]],ExpressionUUID->
+  "0011aa9e-4611-c645-9f87-14c77e69b3fd"],
+ "\nThis extra contribution does not vanish in general. Therefore, the second \
+coupling is not gauge invariant. This is also besides the extra term that is \
+produced from the kinetic term of the free Lagrangian and that term, unlike \
+the previous case is not canceled by the extra terms of the interaction term.\
+\nWhat this really means is that option a provides us with gauge invariance \
+and it is revealed by further investigation that this photon rule is exactly \
+the result of gauge invariance."
+}], "Text",
+ CellChangeTimes->{{4.005745476048649*^9, 4.005745479882492*^9}, {
+  4.005745930603428*^9, 4.0057459643322105`*^9}, {4.0057459976619415`*^9, 
+  4.0057460710550537`*^9}, {4.0057461619591866`*^9, 4.0057461793767586`*^9}, {
+  4.005746268393923*^9, 4.005746417251335*^9}, {4.0057465065139294`*^9, 
+  4.005746577267124*^9}, {4.0057470392834167`*^9, 4.005747060375643*^9}, {
+  4.0057471324400997`*^9, 
+  4.005747209839157*^9}},ExpressionUUID->"4777eb12-9973-5141-866a-\
+6f6e4474914e"]
+}, Open  ]],
+
+Cell["Mission 4:", "Section",
+ CellChangeTimes->{{4.005747351762451*^9, 
+  4.005747357101452*^9}},ExpressionUUID->"830603f0-8d5f-0544-b38a-\
+e63b6f28a3b1"]
 }, Open  ]]
 },
 WindowSize->{1202.086956521739, 607.9304347826087},
@@ -1375,7 +2547,26 @@ Cell[39992, 1202, 1663, 44, 104, "Input",ExpressionUUID->"54c52764-92f2-3149-8d1
 Cell[41658, 1248, 402, 9, 22, "Print",ExpressionUUID->"7b5436dc-8711-fc44-8806-2dda9c36b50b"]
 }, Open  ]],
 Cell[42075, 1260, 865, 14, 99, "Text",ExpressionUUID->"96b4c7b6-77fc-2c4d-aa9a-98640be117f5"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[42977, 1279, 157, 3, 66, "Section",ExpressionUUID->"8651b156-35b8-ef4b-986a-6ac1eb8b2bcb"],
+Cell[43137, 1284, 519, 11, 77, "Text",ExpressionUUID->"fd6f5239-016a-dd4e-ac42-e7bb7afe8758"],
+Cell[43659, 1297, 154, 3, 33, "Text",ExpressionUUID->"946cd666-9049-9144-8c07-bb4551a5b79d"],
+Cell[CellGroupData[{
+Cell[43838, 1304, 8454, 241, 1036, "Input",ExpressionUUID->"28571d1b-32e8-434e-81fb-b408ea845081"],
+Cell[CellGroupData[{
+Cell[52317, 1549, 196, 4, 22, "Print",ExpressionUUID->"08f52f2d-7e62-7a4c-8e93-e448f46d56a0"],
+Cell[52516, 1555, 628, 19, 34, "Print",ExpressionUUID->"85b2d8ff-b042-dd4a-83cc-af4a74d1868c"],
+Cell[53147, 1576, 196, 4, 22, "Print",ExpressionUUID->"a9dddaeb-4f44-6448-9a3a-28dc3290cb89"],
+Cell[53346, 1582, 724, 20, 34, "Print",ExpressionUUID->"e672c91e-ba6e-0f4d-8119-4ed939af4bbe"],
+Cell[54073, 1604, 384, 9, 22, "Print",ExpressionUUID->"7e4b4eab-3c76-5f4c-92cc-89471e648997"],
+Cell[54460, 1615, 402, 9, 22, "Print",ExpressionUUID->"9ebefccd-e500-af4e-a4c6-d494bac14123"]
 }, Open  ]]
+}, Open  ]],
+Cell[54889, 1628, 10969, 282, 480, "Text",ExpressionUUID->"97b9d2dd-eb89-7849-976d-7f9a45239af6"],
+Cell[65861, 1912, 20562, 529, 1414, "Text",ExpressionUUID->"4777eb12-9973-5141-866a-6f6e4474914e"]
+}, Open  ]],
+Cell[86438, 2444, 155, 3, 66, "Section",ExpressionUUID->"830603f0-8d5f-0544-b38a-e63b6f28a3b1"]
 }, Open  ]]
 }
 ]
